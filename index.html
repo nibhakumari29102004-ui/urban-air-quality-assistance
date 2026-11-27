@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Air Quality Assistance</title>
+    <!-- Leaflet.js Map Stylesheet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="navbar-header-row">
+                <div class="brand">
+                    <a href="#home" class="brand-link">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                            </svg>
+                        </span>
+                        <span class="brand-name">Urban Air Quality Assistance</span>
+                    </a>
+                </div>
+                <button type="button" class="nav-toggle-btn" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                <li><a href="#air-quality" class="nav-link">Air Quality</a></li>
+                <li><a href="#weather" class="nav-link">Weather</a></li>
+                <li><a href="#ai-assistant" class="nav-link">AI Assistant</a></li>
+                <li><a href="#family-air-safety" class="nav-link">Family Air Safety</a></li>
+                <li><a href="#pollution-map" class="nav-link">Pollution Map</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-pulse"></span>
+                        <span>Real-Time Environmental Insights</span>
+                    </div>
+                    <h1 class="hero-title">Breathe Better, Live Healthier</h1>
+                    <p class="hero-description">
+                        Urban Air Quality Assistance helps you understand real-time air quality indices, track local weather conditions, and take proactive measures to safeguard your health and environment.
+                    </p>
+
+                    <div class="hero-actions">
+                        <form class="search-bar" id="hero-search-form" onsubmit="return false;" role="search">
+                            <span class="search-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </span>
+                            <input type="text" class="search-input" id="hero-search-input" placeholder="Enter your city or location" aria-label="Enter your city or location">
+                            <button type="submit" class="btn btn-primary" id="hero-search-btn">Check Air Quality</button>
+                        </form>
+                        <a href="#dashboard" class="btn btn-secondary">Explore Dashboard</a>
+                    </div>
+                    <!-- Hero Search Feedback -->
+                    <div id="hero-search-feedback" class="search-feedback" aria-live="polite"></div>
+                    <!-- Hero City Suggestions Dropdown -->
+                    <div id="hero-city-suggestions" class="city-suggestions-box" style="display: none;" aria-live="polite"></div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="visual-wrapper">
+                        <div class="visual-circle-bg"></div>
+                        <div class="visual-artwork">
+                            <svg viewBox="0 0 160 160" width="160" height="160" fill="none" class="eco-illustration">
+                                <circle cx="80" cy="80" r="68" fill="url(#hero-circle-grad)" opacity="0.14"/>
+                                <path d="M80 32C64 32 50 48 50 68c0 22 18 36 30 46 12-10 30-24 30-46 0-20-14-36-30-36z" fill="url(#hero-leaf-grad)"/>
+                                <path d="M80 114V50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M80 72c-8-6-14 2-18 8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M80 84c8-6 14 2 18 8" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M26 48c10-6 20-2 26 2" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                                <path d="M106 38c8-4 18-2 24 4" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+                                <path d="M112 118c12-3 22 4 26 10" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                                <defs>
+                                    <linearGradient id="hero-circle-grad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#0284c7"/>
+                                        <stop offset="100%" stop-color="#10b981"/>
+                                    </linearGradient>
+                                    <linearGradient id="hero-leaf-grad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#10b981"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Floating Eco Info Card 1: AQI -->
+                        <div class="floating-chip chip-aqi">
+                            <span class="chip-status-dot"></span>
+                            <div class="chip-content">
+                                <span class="chip-label">Air Quality</span>
+                                <span class="chip-val">AQI 32 • Good</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Eco Info Card 2: Weather -->
+                        <div class="floating-chip chip-weather">
+                            <span class="chip-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                                </svg>
+                            </span>
+                            <div class="chip-content">
+                                <span class="chip-label">Urban Weather</span>
+                                <span class="chip-val">24°C • Clean Sky</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Eco Info Card 3: Atmosphere -->
+                        <div class="floating-chip chip-eco">
+                            <span class="chip-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                                </svg>
+                            </span>
+                            <div class="chip-content">
+                                <span class="chip-label">Atmosphere</span>
+                                <span class="chip-val">Low Pollution</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">Air Quality & Weather Dashboard</h2>
+                    <p class="section-subtitle">Real-time overview of key environmental metrics and meteorological conditions.</p>
+                </div>
+                <div class="demo-indicator">
+                    <span class="demo-tag" id="dashboard-section-status-badge" title="Data status indicator">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        DEMO DATA – NOT LIVE
+                    </span>
+                </div>
+            </div>
+
+            <!-- Active Selected Location Display -->
+            <div class="dashboard-location-banner" id="dashboard-location-banner">
+                <div class="location-banner-main">
+                    <div class="location-banner-left">
+                        <span class="location-pin-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </span>
+                        <div class="location-text-group">
+                            <span class="location-label">Selected City:</span>
+                            <span class="location-city-name" id="dashboard-city-display">Central Metro District</span>
+                        </div>
+                    </div>
+                    <div class="location-banner-right">
+                        <span class="demo-tag" id="dashboard-location-banner-tag" title="Readings below are simulated placeholder values">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            DEMO DATA – NOT LIVE
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Card 1: Air Quality Index -->
+                <div class="dashboard-card card-aqi" id="dashboard-aqi-card">
+                    <div class="card-top">
+                        <div class="card-icon-box icon-aqi" id="dashboard-aqi-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="dashboard-card-aqi-tag" title="Simulated value, not live sensor data">Demo Data – Not Live</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-label">Air Quality Index (AQI)</span>
+                        <div class="metric-row">
+                            <span class="metric-value" id="dashboard-aqi-value">42</span>
+                            <span class="status-badge status-good" id="dashboard-aqi-badge">Good</span>
+                        </div>
+                        <span class="aqi-card-cat-range" id="dashboard-aqi-range-text">Range: 0 – 50 • Minimal impact</span>
+
+                        <!-- Explicit Dual Standards: Clearly distinguishing US AQI from European AQI -->
+                        <div class="aqi-standards-row" id="dashboard-aqi-standards-row" style="display: none;">
+                            <div class="aqi-standard-badge us-std" id="badge-us-aqi" title="United States Environmental Protection Agency (EPA) AQI (Scale 0–500)">
+                                <span class="std-flag">🇺🇸</span>
+                                <span class="std-label">US AQI:</span>
+                                <span class="std-val" id="val-us-aqi">--</span>
+                            </div>
+                            <div class="aqi-standard-badge eu-std" id="badge-eu-aqi" title="European Environment Agency (EEA) European AQI (Scale 0–100+)">
+                                <span class="std-flag">🇪🇺</span>
+                                <span class="std-label">European EAQI:</span>
+                                <span class="std-val" id="val-eu-aqi">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Visual Segmented Scale Bar -->
+                        <div class="card-aqi-mini-scale" aria-hidden="true" title="Visual AQI Level Scale">
+                            <div class="mini-scale-segments">
+                                <span class="mini-seg seg-good active" data-cat="good"></span>
+                                <span class="mini-seg seg-satisfactory" data-cat="satisfactory"></span>
+                                <span class="mini-seg seg-moderate" data-cat="moderate"></span>
+                                <span class="mini-seg seg-poor" data-cat="poor"></span>
+                                <span class="mini-seg seg-very-poor" data-cat="very-poor"></span>
+                            </div>
+                        </div>
+
+                        <!-- Card Health Recommendation Snippet -->
+                        <div class="card-health-tip" id="dashboard-aqi-card-health">
+                            <span class="tip-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                </svg>
+                            </span>
+                            <span class="tip-text" id="dashboard-aqi-card-advisory">Ideal for outdoor activities. Enjoy fresh air!</span>
+                        </div>
+
+                        <p class="metric-meta" id="dashboard-aqi-meta">PM2.5: 9.8 µg/m³ • PM10: 18 µg/m³</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Temperature -->
+                <div class="dashboard-card card-temp">
+                    <div class="card-top">
+                        <div class="card-icon-box icon-temp" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="dashboard-card-temp-tag">Demo Data – Not Live</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-label">Temperature</span>
+                        <div class="metric-row">
+                            <span class="metric-value" id="dashboard-temp-value">24°C</span>
+                            <span class="sub-metric" id="dashboard-temp-feels">Feels like 25°C</span>
+                        </div>
+                        <p class="metric-meta" id="dashboard-temp-meta">Clear sky • Moderate UV index</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Humidity -->
+                <div class="dashboard-card card-humidity">
+                    <div class="card-top">
+                        <div class="card-icon-box icon-humidity" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="dashboard-card-humidity-tag">Demo Data – Not Live</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-label">Humidity</span>
+                        <div class="metric-row">
+                            <span class="metric-value" id="dashboard-humidity-value">48%</span>
+                            <span class="sub-metric" id="dashboard-humidity-desc">Comfortable</span>
+                        </div>
+                        <p class="metric-meta">Dew point: 13°C • Optimal range</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Wind Speed -->
+                <div class="dashboard-card card-wind">
+                    <div class="card-top">
+                        <div class="card-icon-box icon-wind" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="dashboard-card-wind-tag">Demo Data – Not Live</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-label">Wind Speed</span>
+                        <div class="metric-row">
+                            <span class="metric-value" id="dashboard-wind-value">12 <span class="metric-unit">km/h</span></span>
+                            <span class="sub-metric" id="dashboard-wind-desc">Gentle Breeze</span>
+                        </div>
+                        <p class="metric-meta" id="dashboard-wind-meta">Direction: Northeast (NE)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Visual AQI Scale & Simulator Panel -->
+            <div class="dashboard-aqi-scale-panel" id="dashboard-aqi-scale-panel">
+                <div class="scale-panel-header">
+                    <div>
+                        <h3 class="scale-panel-title">Visual AQI Scale & Interactive Simulator</h3>
+                        <p class="scale-panel-subtitle">Select any category below to simulate and preview environmental conditions and health advisories.</p>
+                    </div>
+                    <span class="demo-tag" title="Simulated testing controls">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        Demo Data – Not Live
+                    </span>
+                </div>
+
+                <!-- 5 Interactive Visual Scale Cards -->
+                <div class="dashboard-scale-grid" role="group" aria-label="AQI Category Simulator">
+                    <!-- Good -->
+                    <button type="button" class="dashboard-scale-card cat-good is-active-category" data-category="good" data-demo-aqi="42" data-demo-pm25="9.8" data-demo-pm10="18.2">
+                        <div class="scale-card-top-bar bar-good"></div>
+                        <div class="scale-card-header">
+                            <span class="scale-card-name">Good</span>
+                            <span class="active-check-badge">Active</span>
+                        </div>
+                        <span class="scale-card-range">AQI 0 – 50</span>
+                        <p class="scale-card-rec">Ideal air quality. Perfect for outdoor exercises and sports.</p>
+                        <span class="scale-card-click-hint">Click to test AQI 42</span>
+                    </button>
+
+                    <!-- Satisfactory -->
+                    <button type="button" class="dashboard-scale-card cat-satisfactory" data-category="satisfactory" data-demo-aqi="78" data-demo-pm25="24.5" data-demo-pm10="48.0">
+                        <div class="scale-card-top-bar bar-satisfactory"></div>
+                        <div class="scale-card-header">
+                            <span class="scale-card-name">Satisfactory</span>
+                            <span class="active-check-badge">Active</span>
+                        </div>
+                        <span class="scale-card-range">AQI 51 – 100</span>
+                        <p class="scale-card-rec">Acceptable air quality. Minor irritation possible for sensitive groups.</p>
+                        <span class="scale-card-click-hint">Click to test AQI 78</span>
+                    </button>
+
+                    <!-- Moderate -->
+                    <button type="button" class="dashboard-scale-card cat-moderate" data-category="moderate" data-demo-aqi="145" data-demo-pm25="58.2" data-demo-pm10="112.0">
+                        <div class="scale-card-top-bar bar-moderate"></div>
+                        <div class="scale-card-header">
+                            <span class="scale-card-name">Moderate</span>
+                            <span class="active-check-badge">Active</span>
+                        </div>
+                        <span class="scale-card-range">AQI 101 – 200</span>
+                        <p class="scale-card-rec">Discomfort for sensitive groups. Children/seniors should limit exertion.</p>
+                        <span class="scale-card-click-hint">Click to test AQI 145</span>
+                    </button>
+
+                    <!-- Poor -->
+                    <button type="button" class="dashboard-scale-card cat-poor" data-category="poor" data-demo-aqi="240" data-demo-pm25="135.0" data-demo-pm10="220.5">
+                        <div class="scale-card-top-bar bar-poor"></div>
+                        <div class="scale-card-header">
+                            <span class="scale-card-name">Poor</span>
+                            <span class="active-check-badge">Active</span>
+                        </div>
+                        <span class="scale-card-range">AQI 201 – 300</span>
+                        <p class="scale-card-rec">Unhealthy air. Breathing discomfort for most. Wear N95 masks outdoors.</p>
+                        <span class="scale-card-click-hint">Click to test AQI 240</span>
+                    </button>
+
+                    <!-- Very Poor -->
+                    <button type="button" class="dashboard-scale-card cat-very-poor" data-category="very-poor" data-demo-aqi="365" data-demo-pm25="265.4" data-demo-pm10="390.0">
+                        <div class="scale-card-top-bar bar-very-poor"></div>
+                        <div class="scale-card-header">
+                            <span class="scale-card-name">Very Poor</span>
+                            <span class="active-check-badge">Active</span>
+                        </div>
+                        <span class="scale-card-range">AQI 301 – 500+</span>
+                        <p class="scale-card-rec">Hazardous air quality. Serious health risk. Stay indoors with purifiers.</p>
+                        <span class="scale-card-click-hint">Click to test AQI 365</span>
+                    </button>
+                </div>
+
+                <!-- Detailed Health Recommendation Callout -->
+                <div class="dashboard-health-callout" id="dashboard-health-callout">
+                    <div class="callout-icon-box" id="dashboard-health-callout-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                    </div>
+                    <div class="callout-body">
+                        <div class="callout-header-row">
+                            <strong class="callout-title">Current Health Recommendation:</strong>
+                            <span class="status-badge status-good" id="dashboard-health-callout-badge">Good (AQI 0–50)</span>
+                            <span class="callout-demo-notice">Demo Data – Not Live</span>
+                        </div>
+                        <p class="callout-text" id="dashboard-health-callout-text">
+                            Air quality is considered satisfactory, and air pollution poses little or no risk. Ideal for all outdoor exercises, running, cycling, and family recreation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Air Quality Section -->
+        <section id="air-quality" class="air-quality-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">Understand Your Air Quality</h2>
+                    <p class="section-subtitle">Deep dive into key atmospheric pollutants, standard health categories, and actionable precautions.</p>
+                </div>
+                <div class="demo-indicator">
+                    <span class="demo-tag" id="air-quality-section-status-badge" title="Data status indicator">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        DEMO DATA – NOT LIVE
+                    </span>
+                </div>
+            </div>
+
+            <!-- AQI Information & Category Scale Card -->
+            <div class="aqi-overview-card">
+                <div class="aqi-card-header">
+                    <div class="aqi-badge-group">
+                        <span class="aqi-pill-label">Primary Metric</span>
+                        <h3 class="aqi-card-title">US EPA AQI Reference Scale</h3>
+                    </div>
+                    <span class="reference-standard-chip" style="font-size: 0.75rem; font-weight: 600; background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.65rem; border-radius: var(--radius-full); border: 1px solid #bae6fd;">US EPA Standard</span>
+                </div>
+                <p class="aqi-card-desc">
+                    The Air Quality Index (AQI) is the official standardized metric established by the United States Environmental Protection Agency (US EPA) to report daily air quality and associate pollution levels with health impacts across six color-coded severity tiers:
+                </p>
+
+                <!-- Six US EPA AQI Categories -->
+                <div class="aqi-scale-grid">
+                    <div class="aqi-scale-item cat-good">
+                        <div class="scale-bar bar-good"></div>
+                        <span class="scale-name">Good</span>
+                        <span class="scale-range">0 – 50</span>
+                        <span class="scale-desc">Air quality is satisfactory and poses little or no health risk.</span>
+                    </div>
+
+                    <div class="aqi-scale-item cat-moderate">
+                        <div class="scale-bar bar-moderate"></div>
+                        <span class="scale-name">Moderate</span>
+                        <span class="scale-range">51 – 100</span>
+                        <span class="scale-desc">Acceptable quality; mild concern for unusually sensitive individuals.</span>
+                    </div>
+
+                    <div class="aqi-scale-item cat-unhealthy-sensitive">
+                        <div class="scale-bar bar-unhealthy-sensitive"></div>
+                        <span class="scale-name">Unhealthy for Sensitive Groups</span>
+                        <span class="scale-range">101 – 150</span>
+                        <span class="scale-desc">Members of sensitive groups may experience effects; general public less likely.</span>
+                    </div>
+
+                    <div class="aqi-scale-item cat-unhealthy">
+                        <div class="scale-bar bar-unhealthy"></div>
+                        <span class="scale-name">Unhealthy</span>
+                        <span class="scale-range">151 – 200</span>
+                        <span class="scale-desc">Some members of the general public may experience health effects.</span>
+                    </div>
+
+                    <div class="aqi-scale-item cat-very-unhealthy">
+                        <div class="scale-bar bar-very-unhealthy"></div>
+                        <span class="scale-name">Very Unhealthy</span>
+                        <span class="scale-range">201 – 300</span>
+                        <span class="scale-desc">Health alert: risk of health effects is increased for everyone.</span>
+                    </div>
+
+                    <div class="aqi-scale-item cat-hazardous">
+                        <div class="scale-bar bar-hazardous"></div>
+                        <span class="scale-name">Hazardous</span>
+                        <span class="scale-range">301 – 500</span>
+                        <span class="scale-desc">Health warning of emergency conditions: everyone is more likely to be affected.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pollutants Subheading -->
+            <div class="subsection-header">
+                <h3 class="subsection-title">Major Pollutants Analysis</h3>
+                <span class="demo-subchip" id="air-quality-pollutants-tag">DEMO DATA – NOT LIVE</span>
+            </div>
+
+            <!-- 6 Pollutant Information Cards -->
+            <div class="pollutants-grid">
+                <!-- PM2.5 -->
+                <div class="pollutant-card" id="pollutant-card-pm25">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="8" cy="8" r="2"/>
+                                <circle cx="16" cy="7" r="1.5"/>
+                                <circle cx="11" cy="15" r="2.5"/>
+                                <circle cx="17" cy="16" r="2"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-pm25">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">PM2.5</span>
+                            <span class="pollutant-name">Fine Particulates</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-pm25">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-pm25">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-pm25">Loading live data...</span>
+                        <p class="pollutant-meta">Microscopic particles able to penetrate deeply into the lungs.</p>
+                    </div>
+                </div>
+
+                <!-- PM10 -->
+                <div class="pollutant-card" id="pollutant-card-pm10">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="16" cy="10" r="4"/>
+                                <circle cx="13" cy="18" r="2"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-pm10">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">PM10</span>
+                            <span class="pollutant-name">Coarse Particles</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-pm10">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-pm10">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-pm10">Loading live data...</span>
+                        <p class="pollutant-meta">Inhalable dust, pollen, and road emissions across urban centers.</p>
+                    </div>
+                </div>
+
+                <!-- NO2 -->
+                <div class="pollutant-card" id="pollutant-card-no2">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-no2">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">NO₂</span>
+                            <span class="pollutant-name">Nitrogen Dioxide</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-no2">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-no2">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-no2">Loading live data...</span>
+                        <p class="pollutant-meta">Traffic exhaust gas from fossil fuel combustion in vehicles.</p>
+                    </div>
+                </div>
+
+                <!-- SO2 -->
+                <div class="pollutant-card" id="pollutant-card-so2">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12h20M7 8h10M9 16h6"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-so2">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">SO₂</span>
+                            <span class="pollutant-name">Sulfur Dioxide</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-so2">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-so2">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-so2">Loading live data...</span>
+                        <p class="pollutant-meta">Emissions from power generation plants and heavy industrial facilities.</p>
+                    </div>
+                </div>
+
+                <!-- CO -->
+                <div class="pollutant-card" id="pollutant-card-co">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M10 9a3 3 0 1 0 0 6"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-co">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">CO</span>
+                            <span class="pollutant-name">Carbon Monoxide</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-co">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-co">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-co">Loading live data...</span>
+                        <p class="pollutant-meta">Colorless, odorless gas generated from incomplete engine fuel combustion.</p>
+                    </div>
+                </div>
+
+                <!-- O3 -->
+                <div class="pollutant-card" id="pollutant-card-o3">
+                    <div class="pollutant-top">
+                        <div class="pollutant-icon-box">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip" id="pollutant-chip-o3">Demo Data – Not Live</span>
+                    </div>
+                    <div class="pollutant-info">
+                        <div class="pollutant-name-wrap">
+                            <span class="pollutant-code">O₃</span>
+                            <span class="pollutant-name">Ground-Level Ozone</span>
+                        </div>
+                        <div class="pollutant-val-wrap">
+                            <span class="pollutant-val" id="pollutant-val-o3">--</span>
+                            <span class="pollutant-unit" id="pollutant-unit-o3">µg/m³</span>
+                        </div>
+                        <span class="pollutant-status" id="pollutant-status-o3">Loading live data...</span>
+                        <p class="pollutant-meta">Formed when sunlight triggers chemical reactions between oxides and VOCs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Precautions Area -->
+            <div class="health-recommendations-wrapper">
+                <div class="health-header">
+                    <div class="health-title-group">
+                        <span class="health-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="subsection-title">Health Precautions & Advisory Guide</h3>
+                            <p class="health-subtitle">Recommended safety guidelines mapped to individual AQI conditions.</p>
+                        </div>
+                    </div>
+                    <span class="reference-standard-chip" id="health-advisory-tag" style="font-size: 0.75rem; font-weight: 600; background: #e0f2fe; color: #0369a1; padding: 0.2rem 0.65rem; border-radius: var(--radius-full); border: 1px solid #bae6fd;">US EPA Guidelines</span>
+                </div>
+
+                <!-- Live Active Health Advisory Callout for Current City -->
+                <div class="health-active-banner" id="health-active-banner" style="display: none;">
+                    <div class="health-banner-top">
+                        <span class="health-banner-badge" id="health-banner-badge">Current Condition</span>
+                        <span class="health-banner-city" id="health-banner-city">City</span>
+                    </div>
+                    <p class="health-banner-text" id="health-banner-text"></p>
+                    <small class="health-banner-disclaimer">Informational guidance only. Not intended to diagnose, treat, or replace professional medical advice.</small>
+                </div>
+
+                <div class="health-cards-grid" id="health-cards-grid">
+                    <!-- 1. Good -->
+                    <div class="health-card advisory-good" id="advisory-card-good">
+                        <div class="advisory-badge badge-good">AQI 0–50: Good</div>
+                        <h4 class="advisory-heading">Ideal Outdoor Conditions</h4>
+                        <p class="advisory-text">Air quality is considered satisfactory and poses little or no risk. Safe for all outdoor activities, running, sports, and natural window ventilation.</p>
+                    </div>
+
+                    <!-- 2. Moderate -->
+                    <div class="health-card advisory-moderate" id="advisory-card-moderate">
+                        <div class="advisory-badge badge-moderate">AQI 51–100: Moderate</div>
+                        <h4 class="advisory-heading">Acceptable Quality</h4>
+                        <p class="advisory-text">Air quality is acceptable. Unusually sensitive individuals should monitor symptoms and consider reducing prolonged heavy outdoor exertion.</p>
+                    </div>
+
+                    <!-- 3. Unhealthy for Sensitive Groups -->
+                    <div class="health-card advisory-unhealthy-sensitive" id="advisory-card-unhealthy-sensitive">
+                        <div class="advisory-badge badge-unhealthy-sensitive">AQI 101–150: Sensitive Groups</div>
+                        <h4 class="advisory-heading">Caution for Vulnerable Groups</h4>
+                        <p class="advisory-text">Children, seniors, and individuals with respiratory conditions (asthma) or heart disease should limit prolonged heavy outdoor exertion.</p>
+                    </div>
+
+                    <!-- 4. Unhealthy -->
+                    <div class="health-card advisory-unhealthy" id="advisory-card-unhealthy">
+                        <div class="advisory-badge badge-unhealthy">AQI 151–200: Unhealthy</div>
+                        <h4 class="advisory-heading">General Public Advisory</h4>
+                        <p class="advisory-text">Everyone may begin to experience health effects. Sensitive individuals should avoid prolonged outdoor exertion; wear an N95 mask outdoors.</p>
+                    </div>
+
+                    <!-- 5. Very Unhealthy -->
+                    <div class="health-card advisory-very-unhealthy" id="advisory-card-very-unhealthy">
+                        <div class="advisory-badge badge-very-unhealthy">AQI 201–300: Very Unhealthy</div>
+                        <h4 class="advisory-heading">Health Alert</h4>
+                        <p class="advisory-text">Health alert: risk of health effects is increased for everyone. Avoid prolonged outdoor exertion. Keep windows shut and run HEPA air purifiers.</p>
+                    </div>
+
+                    <!-- 6. Hazardous -->
+                    <div class="health-card advisory-hazardous" id="advisory-card-hazardous">
+                        <div class="advisory-badge badge-hazardous">AQI 301–500: Hazardous</div>
+                        <h4 class="advisory-heading">Emergency Health Warning</h4>
+                        <p class="advisory-text">Health warning of emergency conditions. Everyone is more likely to be affected. Remain indoors, avoid exertion, and follow local health authority advisories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weather" class="weather-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">Weather Information</h2>
+                    <p class="section-subtitle">Real-time local atmospheric parameters, comfort indices, and weekly meteorological outlook.</p>
+                </div>
+                <div class="demo-indicator">
+                    <span class="demo-tag" id="weather-section-status-badge" title="Data status indicator">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        DEMO DATA – NOT LIVE
+                    </span>
+                </div>
+            </div>
+
+            <!-- Weather City Search Bar -->
+            <div class="weather-search-container">
+                <form class="search-bar weather-search-bar" id="weather-search-form" onsubmit="return false;" role="search">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </span>
+                    <input type="text" class="search-input" id="weather-search-input" placeholder="Search city for live weather (e.g. Tokyo, Paris, London, Delhi)..." aria-label="Search city for live weather" autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="weather-search-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 0.35rem; vertical-align: middle;">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        Get Weather
+                    </button>
+                </form>
+                <!-- Weather Search Feedback (Loading & Error state) -->
+                <div id="weather-search-feedback" class="search-feedback" aria-live="polite"></div>
+                <!-- Weather City Suggestions Dropdown -->
+                <div id="weather-city-suggestions" class="city-suggestions-box" style="display: none;" aria-live="polite"></div>
+            </div>
+
+            <!-- Current Weather Overview Card -->
+            <div class="weather-hero-card" id="weather-hero-card">
+                <div class="weather-location-wrap">
+                    <div class="weather-location">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span id="weather-city-display">Central Metro District</span>
+                    </div>
+
+                    <!-- Weather Condition Simulator Switcher -->
+                    <div class="weather-condition-controls" role="group" aria-label="Simulate weather condition">
+                        <span class="condition-control-label">Demo Simulation:</span>
+                        <div class="condition-buttons-group">
+                            <button type="button" class="btn-condition-pill btn-live-pill is-active" id="btn-weather-live" title="Display live Open-Meteo weather"><span class="live-dot-sm"></span> Live Weather</button>
+                            <button type="button" class="btn-condition-pill" data-condition="sunny" title="Simulate Sunny & Clear (Demo)">☀️ Sunny (Demo)</button>
+                            <button type="button" class="btn-condition-pill" data-condition="cloudy" title="Simulate Overcast & Cloudy (Demo)">⛅ Cloudy (Demo)</button>
+                            <button type="button" class="btn-condition-pill" data-condition="rainy" title="Simulate Rainy & Showers (Demo)">🌧️ Rainy (Demo)</button>
+                        </div>
+                    </div>
+
+                    <span class="card-demo-chip weather-data-tag" id="weather-hero-data-tag">Demo Data – Not Live</span>
+                </div>
+
+                <!-- Weather Status Feedback Alert (Loading & Error state) -->
+                <div id="weather-status-alert" class="search-feedback" style="display: none; margin: 0.75rem 0;" aria-live="polite"></div>
+
+                <div class="weather-hero-core">
+                    <div class="weather-temp-block">
+                        <div class="weather-icon-featured" id="weather-hero-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                            </svg>
+                        </div>
+                        <div class="temp-large"><span id="weather-hero-temp">--</span><span class="temp-unit">°C</span></div>
+                    </div>
+
+                    <div class="weather-status-block">
+                        <div class="condition-badge">
+                            <span class="condition-title" id="weather-condition-title">Loading live weather...</span>
+                        </div>
+                        <p class="temp-range" id="weather-temp-range">High: -- • Low: -- • Precipitation: --</p>
+                        <p class="weather-summary" id="weather-summary-text">Connecting to Open-Meteo Weather API...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Atmospheric Metrics Cards -->
+            <div class="subsection-header">
+                <h3 class="subsection-title">Current Atmospheric Parameters</h3>
+                <span class="demo-subchip" id="weather-params-data-tag">Demo Data – Not Live</span>
+            </div>
+
+            <div class="weather-metrics-grid">
+                <!-- 1. Feels Like -->
+                <div class="weather-metric-card">
+                    <div class="metric-card-top">
+                        <div class="weather-icon-box icon-temp">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip weather-data-tag">Demo Data – Not Live</span>
+                    </div>
+                    <span class="weather-metric-label">Feels Like</span>
+                    <span class="weather-metric-value" id="weather-feels-like">--</span>
+                    <span class="weather-metric-desc" id="weather-feels-like-desc">Loading...</span>
+                </div>
+
+                <!-- 2. Humidity -->
+                <div class="weather-metric-card">
+                    <div class="metric-card-top">
+                        <div class="weather-icon-box icon-humidity">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip weather-data-tag">Demo Data – Not Live</span>
+                    </div>
+                    <span class="weather-metric-label">Humidity</span>
+                    <span class="weather-metric-value" id="weather-humidity">--</span>
+                    <span class="weather-metric-desc" id="weather-humidity-desc">Loading...</span>
+                </div>
+
+                <!-- 3. Wind Speed -->
+                <div class="weather-metric-card">
+                    <div class="metric-card-top">
+                        <div class="weather-icon-box icon-wind">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip weather-data-tag">Demo Data – Not Live</span>
+                    </div>
+                    <span class="weather-metric-label">Wind Speed</span>
+                    <span class="weather-metric-value" id="weather-wind-speed">--</span>
+                    <span class="weather-metric-desc" id="weather-wind-desc">Loading...</span>
+                </div>
+
+                <!-- 4. Visibility -->
+                <div class="weather-metric-card">
+                    <div class="metric-card-top">
+                        <div class="weather-icon-box icon-visibility">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip weather-data-tag">Demo Data – Not Live</span>
+                    </div>
+                    <span class="weather-metric-label">Visibility</span>
+                    <span class="weather-metric-value" id="weather-visibility">--</span>
+                    <span class="weather-metric-desc" id="weather-visibility-desc">Loading...</span>
+                </div>
+
+                <!-- 5. Pressure -->
+                <div class="weather-metric-card">
+                    <div class="metric-card-top">
+                        <div class="weather-icon-box icon-pressure">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="m16 12-4-4v8"/>
+                            </svg>
+                        </div>
+                        <span class="card-demo-chip weather-data-tag">Demo Data – Not Live</span>
+                    </div>
+                    <span class="weather-metric-label">Pressure</span>
+                    <span class="weather-metric-value" id="weather-pressure">--</span>
+                    <span class="weather-metric-desc" id="weather-pressure-desc">Loading...</span>
+                </div>
+            </div>
+
+            <!-- 5-Day Weather Forecast -->
+            <div class="forecast-wrapper">
+                <div class="subsection-header forecast-header">
+                    <h3 class="subsection-title">5-Day Weather Forecast</h3>
+                    <span class="card-demo-chip" id="weather-forecast-data-tag">Demo Data – Not Live</span>
+                </div>
+
+                <div class="forecast-grid" id="weather-forecast-grid" aria-label="5-Day Weather Forecast">
+                    <!-- Day cards dynamically populated and updated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section id="ai-assistant" class="ai-assistant-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">Your AI Air Quality Assistant</h2>
+                    <p class="section-subtitle">Get instant answers about air pollution, understand meteorological factors, and receive customized health precautions with intelligent environmental support.</p>
+                </div>
+                <div class="demo-indicator">
+                    <span class="live-tag live-active" id="ai-assistant-section-status-badge" title="AI Assistant Status">
+                        <span class="live-dot-sm"></span>
+                        <span id="ai-assistant-badge-text">Google Gemini AI (Free Tier)</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Chatbot Interface Wrapper -->
+            <div class="chat-wrapper">
+                <div class="chat-window">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-agent-info">
+                            <div class="chat-avatar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="chat-agent-name">Air Quality Assistant</h3>
+                                <div class="chat-status-indicator">
+                                    <span class="chat-status-dot is-live" id="chat-status-dot"></span>
+                                    <span id="chat-status-text">Connected to Google Gemini AI (Free Tier)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="live-tag live-active" id="chat-header-chip" style="font-size: 0.72rem;">
+                            <span class="live-dot-sm"></span> Gemini AI Online
+                        </span>
+                    </div>
+
+                    <!-- Chat Message Area -->
+                    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+                        <!-- Welcome Message 1 -->
+                        <div class="chat-bubble-row assistant-row">
+                            <div class="bubble-avatar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                </svg>
+                            </div>
+                            <div class="chat-bubble assistant-bubble">
+                                <p>Hello! How can I help you understand air quality today?</p>
+                                <span class="bubble-timestamp">Gemini AI • Ready</span>
+                            </div>
+                        </div>
+
+                        <!-- Welcome Message 2 -->
+                        <div class="chat-bubble-row assistant-row">
+                            <div class="bubble-avatar" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                </svg>
+                            </div>
+                            <div class="chat-bubble assistant-bubble">
+                                <p>You can ask me about AQI, pollution and health precautions.</p>
+                                <span class="bubble-timestamp">Gemini AI • Ready</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggested Question Buttons -->
+                    <div class="suggested-prompts-container">
+                        <span class="prompts-label">Suggested Questions:</span>
+                        <div class="prompts-list" id="suggested-prompts-list">
+                            <button type="button" class="prompt-btn" data-question="What is AQI?">What is AQI?</button>
+                            <button type="button" class="prompt-btn" data-question="How can I protect myself from air pollution?">How can I protect myself from pollution?</button>
+                            <button type="button" class="prompt-btn" data-question="What does PM2.5 mean?">What does PM2.5 mean?</button>
+                            <button type="button" class="prompt-btn" data-question="What does poor air quality mean?">What does poor air quality mean?</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Bar -->
+                    <form class="chat-input-bar" id="chat-form" onsubmit="return false;" role="search">
+                        <div class="chat-input-field-wrap">
+                            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about air quality..." aria-label="Ask about air quality" autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-chat-send" id="chat-send-btn" aria-label="Send message">
+                            <span>Send</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Air Safety Advisor Section -->
+        <section id="family-air-safety" class="family-air-safety-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <div class="section-badge-pill">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                        <span>Family Travel Health & Protection</span>
+                    </div>
+                    <h2 class="section-title">Family Air Safety Advisor</h2>
+                    <p class="section-subtitle">
+                        Generate personalized travel safety reports for children, adults, and senior citizens. Select your travel destination and family profile below.
+                    </p>
+                </div>
+                <div class="live-data-badge-box">
+                    <span class="live-tag live-active" id="fas-source-badge">
+                        <span class="live-dot-sm"></span>
+                        <span id="fas-source-text">Gemini AI Advisor Connected</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Medical & Accuracy Disclaimer (Rule 7 Compliance) -->
+            <div class="fas-safety-alert-banner" role="alert">
+                <div class="alert-icon-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </div>
+                <div class="alert-text-wrap">
+                    <strong>Environmental Health Notice:</strong>
+                    This advisor provides general environmental assessment based on atmospheric particulate counts and weather indices. It does not predict personal illness, provide medical diagnoses, or claim any destination is medically safe for all individuals. People with asthma, COPD, cardiovascular illness, or other environmental sensitivities should always consult their personal physician.
+                </div>
+            </div>
+
+            <!-- Advisor Input Configuration Form Card -->
+            <div class="fas-advisor-card">
+                <div class="fas-card-header">
+                    <div class="card-header-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="fas-card-title">1. Destination & Travel Parameters</h3>
+                        <p class="fas-card-subtitle">Specify your destination city, country, travel timing, and party size.</p>
+                    </div>
+                </div>
+
+                <form id="fas-travel-form" class="fas-form-grid" onsubmit="return false;">
+                    <!-- City Input -->
+                    <div class="fas-form-group">
+                        <label for="fas-city-input" class="fas-label">Destination City / Location *</label>
+                        <div class="fas-input-wrapper">
+                            <span class="fas-input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </span>
+                            <input type="text" id="fas-city-input" class="fas-input" placeholder="e.g. London, Paris, Tokyo, New Delhi" value="" required aria-required="true">
+                        </div>
+                    </div>
+
+                    <!-- Country Select -->
+                    <div class="fas-form-group">
+                        <label for="fas-country-select" class="fas-label">Country Selection</label>
+                        <div class="fas-input-wrapper">
+                            <span class="fas-input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                    <path d="M2 12h20"/>
+                                </svg>
+                            </span>
+                            <select id="fas-country-select" class="fas-select">
+                                <option value="">-- Select Country (Optional) --</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="United States">United States</option>
+                                <option value="India">India</option>
+                                <option value="France">France</option>
+                                <option value="Japan">Japan</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Singapore">Singapore</option>
+                                <option value="Italy">Italy</option>
+                                <option value="Spain">Spain</option>
+                                <option value="United Arab Emirates">United Arab Emirates</option>
+                                <option value="China">China</option>
+                                <option value="Thailand">Thailand</option>
+                                <option value="Brazil">Brazil</option>
+                                <option value="Switzerland">Switzerland</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Travel Month -->
+                    <div class="fas-form-group">
+                        <label for="fas-month-select" class="fas-label">Travel Month *</label>
+                        <div class="fas-input-wrapper">
+                            <span class="fas-input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                            </span>
+                            <select id="fas-month-select" class="fas-select">
+                                <option value="">-- Select Travel Month --</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Travel Duration -->
+                    <div class="fas-form-group">
+                        <label for="fas-duration-select" class="fas-label">Travel Duration *</label>
+                        <div class="fas-input-wrapper">
+                            <span class="fas-input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </span>
+                            <select id="fas-duration-select" class="fas-select">
+                                <option value="">-- Select Duration --</option>
+                                <option value="Single Day / Transit">Single Day / Transit</option>
+                                <option value="Weekend (2–3 Days)">Weekend (2–3 Days)</option>
+                                <option value="1 Week Holiday">1 Week Holiday</option>
+                                <option value="2 Weeks Vacation">2 Weeks Vacation</option>
+                                <option value="1 Month or Extended Stay">1 Month or Extended Stay</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Number of Family Members -->
+                    <div class="fas-form-group">
+                        <label for="fas-members-count" class="fas-label">Family Size (Members) *</label>
+                        <div class="fas-input-wrapper">
+                            <span class="fas-input-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </span>
+                            <input type="number" id="fas-members-count" class="fas-input" min="1" max="25" value="3" required aria-required="true">
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Popular City Quick-Pick Pills -->
+                <div class="fas-quick-destinations">
+                    <span class="quick-pick-label">Popular Destinations:</span>
+                    <div class="quick-pick-chips">
+                        <button type="button" class="quick-chip" data-city="London" data-country="United Kingdom">London</button>
+                        <button type="button" class="quick-chip" data-city="Paris" data-country="France">Paris</button>
+                        <button type="button" class="quick-chip" data-city="Tokyo" data-country="Japan">Tokyo</button>
+                        <button type="button" class="quick-chip" data-city="New York" data-country="United States">New York</button>
+                        <button type="button" class="quick-chip" data-city="New Delhi" data-country="India">New Delhi</button>
+                        <button type="button" class="quick-chip" data-city="Singapore" data-country="Singapore">Singapore</button>
+                        <button type="button" class="quick-chip" data-city="Sydney" data-country="Australia">Sydney</button>
+                        <button type="button" class="quick-chip" data-city="Rome" data-country="Italy">Rome</button>
+                        <button type="button" class="quick-chip" data-city="Dubai" data-country="United Arab Emirates">Dubai</button>
+                        <button type="button" class="quick-chip" data-city="Bangkok" data-country="Thailand">Bangkok</button>
+                    </div>
+                </div>
+
+                <!-- Family Member Age Groups Selection -->
+                <div class="fas-age-selection-wrap">
+                    <div class="fas-age-header-row">
+                        <div>
+                            <h4 class="fas-age-title">2. Select Traveling Family Age Groups *</h4>
+                            <p class="fas-age-subtitle">Select all age categories traveling. Multiple selections allow personalized cross-generational safety scoring.</p>
+                        </div>
+                        <div class="fas-age-quick-actions">
+                            <button type="button" class="btn btn-sm btn-outline" id="fas-btn-whole-family">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                                <span>Whole Family</span>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-ghost" id="fas-btn-clear-groups">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="fas-age-grid">
+                        <!-- Group 1: Children -->
+                        <label class="fas-age-card is-selected" for="fas-check-children">
+                            <input type="checkbox" id="fas-check-children" class="fas-checkbox" value="children" checked>
+                            <div class="age-card-icon-box icon-children" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="6" r="4"/>
+                                    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                                    <path d="m9 11 3 3 3-3"/>
+                                </svg>
+                            </div>
+                            <div class="age-card-content">
+                                <div class="age-title-row">
+                                    <span class="age-name">Children</span>
+                                    <span class="age-bracket">0–17 yrs</span>
+                                </div>
+                                <p class="age-desc">Developing respiratory airways, higher air intake per kg body weight, and active outdoor play vulnerability.</p>
+                                <span class="age-badge badge-warning">High Physiological Sensitivity</span>
+                            </div>
+                        </label>
+
+                        <!-- Group 2: Adults -->
+                        <label class="fas-age-card is-selected" for="fas-check-adults">
+                            <input type="checkbox" id="fas-check-adults" class="fas-checkbox" value="adults" checked>
+                            <div class="age-card-icon-box icon-adults" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div class="age-card-content">
+                                <div class="age-title-row">
+                                    <span class="age-name">Adults</span>
+                                    <span class="age-bracket">18–59 yrs</span>
+                                </div>
+                                <p class="age-desc">Baseline pulmonary capacity. Vulnerable during strenuous exertion, active transit, running, or high ozone peaks.</p>
+                                <span class="age-badge badge-info">Moderate Activity Baseline</span>
+                            </div>
+                        </label>
+
+                        <!-- Group 3: Senior Citizens -->
+                        <label class="fas-age-card is-selected" for="fas-check-seniors">
+                            <input type="checkbox" id="fas-check-seniors" class="fas-checkbox" value="seniors" checked>
+                            <div class="age-card-icon-box icon-seniors" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="7" r="4"/>
+                                    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+                                    <path d="M18 11v10"/>
+                                </svg>
+                            </div>
+                            <div class="age-card-content">
+                                <div class="age-title-row">
+                                    <span class="age-name">Senior Citizens</span>
+                                    <span class="age-bracket">60+ yrs</span>
+                                </div>
+                                <p class="age-desc">Cardiovascular elasticity decline, reduced lung elasticity, elevated vulnerability to fine PM2.5 blood transfer.</p>
+                                <span class="age-badge badge-warning">High Cardiopulmonary Sensitivity</span>
+                            </div>
+                        </label>
+
+                        <!-- Group 4: Environmental Sensitivities -->
+                        <label class="fas-age-card" for="fas-check-sensitivities">
+                            <input type="checkbox" id="fas-check-sensitivities" class="fas-checkbox" value="sensitivities">
+                            <div class="age-card-icon-box icon-sensitive" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    <path d="M12 5v6"/>
+                                </svg>
+                            </div>
+                            <div class="age-card-content">
+                                <div class="age-title-row">
+                                    <span class="age-name">Sensitivities & Asthma</span>
+                                    <span class="age-bracket">All Ages</span>
+                                </div>
+                                <p class="age-desc">Pre-existing asthma, bronchospasm tendencies, seasonal allergies, COPD, or cardiac health vulnerabilities.</p>
+                                <span class="age-badge badge-alert">Special Medical Vigilance</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="fas-action-bar">
+                    <button type="submit" class="btn btn-primary btn-lg" id="fas-generate-report-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span id="fas-btn-text">Generate Family Air Safety Report</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-lg" id="fas-reset-form-btn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        <span>Reset Form</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Validation Feedback Message Box -->
+            <div id="fas-form-feedback" class="search-feedback" aria-live="polite"></div>
+
+            <!-- Dynamic Results Container -->
+            <div id="fas-results-container" class="fas-results-container" aria-live="polite">
+                <!-- Content injected dynamically by script.js -->
+            </div>
+
+            <!-- Destination Comparison Drawer / Modal Container -->
+            <div id="fas-comparison-panel" class="fas-comparison-panel" style="display: none;">
+                <!-- Comparison Module injected dynamically by script.js -->
+            </div>
+        </section>
+
+        <!-- Pollution Map Section -->
+        <section id="pollution-map" class="pollution-map-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">Explore Pollution Around You</h2>
+                    <p class="section-subtitle">Inspect air quality variations across different city districts, suburban green zones, and transit corridors.</p>
+                </div>
+                <div class="demo-indicator">
+                    <span class="demo-tag" title="Map markers and readings are sample placeholders">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                            <line x1="9" y1="3" x2="9" y2="18"/>
+                            <line x1="15" y1="6" x2="15" y2="21"/>
+                        </svg>
+                        Interactive Map Demo
+                    </span>
+                </div>
+            </div>
+
+            <!-- Map Controls & Search -->
+            <div class="map-controls-bar">
+                <form class="map-search-form" id="map-search-form" onsubmit="return false;" role="search">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </span>
+                    <input type="text" class="map-search-input" id="map-search-input" placeholder="Search city or location" aria-label="Search city or location">
+                    <button type="submit" class="btn btn-primary btn-find-location" id="map-search-btn">Find Location</button>
+                </form>
+
+                <div class="map-demo-alert">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span><strong>Demo Notice:</strong> Map markers and AQI values are simulated placeholders for preview purposes, not live telemetry.</span>
+                </div>
+            </div>
+            <!-- Map Search Feedback -->
+            <div id="map-search-feedback" class="search-feedback" aria-live="polite"></div>
+
+            <!-- Interactive Map Wrapper with Leaflet Map Container & Legend Overlay -->
+            <div class="map-container-wrapper">
+                <div id="pollution-leaflet-map" class="map-viewport" role="region" aria-label="Interactive Air Quality Pollution Map"></div>
+
+                <!-- Floating Air Quality Map Legend -->
+                <div class="map-legend" id="map-legend" aria-label="Air Quality Map Legend">
+                    <div class="legend-header">
+                        <span class="legend-title">Air Quality Legend</span>
+                        <span class="legend-demo-badge">Demo Data</span>
+                    </div>
+                    <ul class="legend-list">
+                        <li class="legend-item">
+                            <span class="legend-color-dot dot-green" aria-hidden="true"></span>
+                            <span class="legend-text"><strong>Green:</strong> Good (0 – 50)</span>
+                        </li>
+                        <li class="legend-item">
+                            <span class="legend-color-dot dot-yellow" aria-hidden="true"></span>
+                            <span class="legend-text"><strong>Yellow:</strong> Moderate (51 – 200)</span>
+                        </li>
+                        <li class="legend-item">
+                            <span class="legend-color-dot dot-orange" aria-hidden="true"></span>
+                            <span class="legend-text"><strong>Orange:</strong> Poor (201 – 300)</span>
+                        </li>
+                        <li class="legend-item">
+                            <span class="legend-color-dot dot-red" aria-hidden="true"></span>
+                            <span class="legend-text"><strong>Red:</strong> Very Poor (301+)</span>
+                        </li>
+                    </ul>
+                    <div class="legend-note">Click any marker to inspect demo AQI & health tips</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="section-header">
+                <div class="header-text-group">
+                    <h2 class="section-title">About Urban Air Quality Assistance</h2>
+                    <p class="section-subtitle">
+                        Urban Air Quality Assistance is a dedicated environmental intelligence platform designed to empower urban residents, health professionals, and communities. The application helps users easily understand real-time air quality, track hazardous particulate pollutants, and correlate meteorological weather conditions to safeguard daily health and well-being.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Future Roadmap / Integration Notice -->
+            <div class="integration-notice-card">
+                <div class="notice-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                </div>
+                <div class="notice-text">
+                    <h3 class="notice-heading">Live Telemetry & AI Connectivity Notice</h3>
+                    <p class="notice-desc">
+                        This frontend interface is currently operating in demonstration mode with illustrative sample values. Live automated sensor monitoring feeds, official meteorological station APIs, and conversational AI features will be connected in an upcoming phase.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Feature Cards -->
+            <div class="about-features-grid">
+                <!-- Feature 1: Real-time Air Quality Monitoring -->
+                <div class="about-feature-card">
+                    <div class="feature-icon-box icon-aqi" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Real-time Air Quality Monitoring</h3>
+                    <p class="feature-desc">
+                        Comprehensive tracking of atmospheric pollutants including PM2.5, PM10, NO₂, SO₂, CO, and Ground-level Ozone with standardized AQI health tier assessments.
+                    </p>
+                    <span class="feature-status-chip">Live API Connection Coming Soon</span>
+                </div>
+
+                <!-- Feature 2: Weather Information -->
+                <div class="about-feature-card">
+                    <div class="feature-icon-box icon-temp" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Weather Information</h3>
+                    <p class="feature-desc">
+                        Hyperlocal ambient temperature, humidity levels, wind vectors, barometric pressure, and 5-day forecasts to evaluate atmospheric dispersion and inversion layers.
+                    </p>
+                    <span class="feature-status-chip">Weather API Connection Coming Soon</span>
+                </div>
+
+                <!-- Feature 3: AI-Based Assistance -->
+                <div class="about-feature-card">
+                    <div class="feature-icon-box icon-ai" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">AI-Based Assistance</h3>
+                    <p class="feature-desc">
+                        Smart conversational environmental assistant delivering actionable health precautions, vulnerable group advisories, and outdoor exercise safety guidance.
+                    </p>
+                    <span class="feature-status-chip">AI Backend Connection Coming Soon</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand-column">
+                    <div class="brand">
+                        <a href="#home" class="brand-link">
+                            <span class="brand-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                                </svg>
+                            </span>
+                            <span class="brand-name">Urban Air Quality Assistance</span>
+                        </a>
+                    </div>
+                    <p class="footer-desc">
+                        An intuitive environmental assistance application helping urban communities monitor air quality, understand meteorological conditions, and safeguard everyday respiratory health.
+                    </p>
+                </div>
+
+                <div class="footer-nav-column">
+                    <h4 class="footer-heading">Quick Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" class="footer-link">Home</a></li>
+                        <li><a href="#dashboard" class="footer-link">Dashboard</a></li>
+                        <li><a href="#air-quality" class="footer-link">Air Quality</a></li>
+                        <li><a href="#weather" class="footer-link">Weather</a></li>
+                        <li><a href="#ai-assistant" class="footer-link">AI Assistant</a></li>
+                        <li><a href="#family-air-safety" class="footer-link">Family Air Safety</a></li>
+                        <li><a href="#pollution-map" class="footer-link">Pollution Map</a></li>
+                        <li><a href="#about" class="footer-link">About</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright-text">© 2026 Urban Air Quality Assistance. All rights reserved.</p>
+                <div class="footer-badges">
+                    <span class="footer-badge">Environmental Health Initiative</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet.js Interactive Map Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
