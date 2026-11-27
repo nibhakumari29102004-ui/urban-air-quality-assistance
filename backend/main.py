@@ -723,6 +723,31 @@ async def geocode_city(
             "population": item.get("population")
         })
 
+    # Ensure Kashmir, India is included in suggestions when searching for Kashmir
+    clean_query = search_term.lower()
+    if re.search(r'\bkashmir\b', clean_query) or "jammu and kashmir" in clean_query or "jammu & kashmir" in clean_query:
+        has_kashmir_india = any(
+            (r.get("country_code") == "IN" or r.get("country") == "India")
+            and "jammu and kashmir" in str(r.get("admin1", "")).lower()
+            for r in formatted_results
+        )
+        if not has_kashmir_india:
+            kashmir_india = {
+                "id": 1255634,
+                "name": "Kashmir",
+                "country": "India",
+                "country_code": "IN",
+                "admin1": "Jammu and Kashmir",
+                "latitude": 34.0837,
+                "longitude": 74.7973,
+                "elevation": 1590.0,
+                "timezone": "Asia/Kolkata",
+                "population": 1273312
+            }
+            formatted_results.insert(0, kashmir_india)
+            if len(formatted_results) > count:
+                formatted_results = formatted_results[:count]
+
     return {
         "status": "success",
         "query": search_term,
