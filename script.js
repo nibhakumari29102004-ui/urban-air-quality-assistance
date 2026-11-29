@@ -885,11 +885,29 @@ function initScrollSpy() {
  */
 
 // FastAPI Backend Base URL
-// - In local development: defaults to 'http://127.0.0.1:8000'
-// - In production deployment: can be overridden via window.AIR_QUALITY_BACKEND_URL or updated to your public HTTPS backend URL
-const BACKEND_BASE_URL = (typeof window !== 'undefined' && window.AIR_QUALITY_BACKEND_URL)
-    ? window.AIR_QUALITY_BACKEND_URL
-    : 'http://127.0.0.1:8000';
+// - Production (Render): https://urban-air-quality-assistance-api.onrender.com
+// - Local development override:
+//   1. Add query parameter: ?api=local (e.g., index.html?api=local)
+//   2. Or set window.AIR_QUALITY_BACKEND_URL = 'http://127.0.0.1:8000'
+const PRODUCTION_BACKEND_URL = 'https://urban-air-quality-assistance-api.onrender.com';
+const LOCAL_BACKEND_URL = 'http://127.0.0.1:8000';
+
+function resolveBackendBaseUrl() {
+    if (typeof window !== 'undefined') {
+        if (window.AIR_QUALITY_BACKEND_URL) {
+            return window.AIR_QUALITY_BACKEND_URL;
+        }
+        try {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('api') === 'local' || urlParams.get('local') === '1') {
+                return LOCAL_BACKEND_URL;
+            }
+        } catch (_) {}
+    }
+    return PRODUCTION_BACKEND_URL;
+}
+
+const BACKEND_BASE_URL = resolveBackendBaseUrl();
 
 /**
  * Escapes HTML characters to prevent XSS.
@@ -1019,7 +1037,7 @@ async function fetchGeminiAIChat(message, context = null) {
         return await response.json();
     } catch (err) {
         if (err.message && (err.message.includes('Failed to fetch') || err.message.includes('NetworkError'))) {
-            throw new Error(`Cannot connect to FastAPI backend at ${BACKEND_BASE_URL}. Please ensure the backend is running (run 'uvicorn main:app --reload' in the backend folder).`);
+            throw new Error(`Cannot connect to FastAPI backend at ${BACKEND_BASE_URL}. Please ensure the backend service is running and accessible.`);
         }
         throw err;
     }
@@ -1045,7 +1063,7 @@ async function fetchCityGeocode(cityName, count = 8) {
         return await response.json();
     } catch (err) {
         if (err.message && err.message.includes('Failed to fetch')) {
-            throw new Error(`Unable to connect to FastAPI backend at ${BACKEND_BASE_URL}. Please ensure the backend server is running (e.g., uvicorn main:app --reload).`);
+            throw new Error(`Unable to connect to FastAPI backend at ${BACKEND_BASE_URL}. Please ensure the backend service is running and accessible.`);
         }
         throw err;
     }
