@@ -1984,7 +1984,7 @@ async function loadLiveCityData(city) {
 
         // Handle partial failure states
         if (!weatherData && airData) {
-            updateDataStatusBadges('partial-weather', { label: 'PARTIAL DATA – WEATHER UNAVAILABLE' });
+            updateDataStatusBadges('partial-air', { label: 'PARTIAL DATA – WEATHER UNAVAILABLE' });
             setWeatherSectionError(weatherRes.reason ? weatherRes.reason.message : 'Weather data unavailable from Open-Meteo.', loadLiveWeatherForCurrentCity);
             if (tempValElem) tempValElem.textContent = 'N/A';
             const tempFeelsElem = document.getElementById('dashboard-temp-feels');
@@ -1998,7 +1998,7 @@ async function loadLiveCityData(city) {
             const windChip = document.getElementById('dashboard-card-wind-tag');
             if (windChip) windChip.innerHTML = `<span class="unavailable-chip">Unavailable</span>`;
         } else if (weatherData && !airData) {
-            updateDataStatusBadges('partial-air', { label: 'PARTIAL DATA – AIR QUALITY UNAVAILABLE' });
+            updateDataStatusBadges('partial-weather', { label: 'PARTIAL DATA – AIR QUALITY UNAVAILABLE' });
             if (aqiValElem) aqiValElem.textContent = 'N/A';
             const aqiBadgeElem = document.getElementById('dashboard-aqi-badge');
             if (aqiBadgeElem) {
